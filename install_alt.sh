@@ -16,6 +16,10 @@ sudo mkdir -p /var/www/html/roots
 sudo cp -f sites/roots.conf /etc/httpd/conf.d/
 echo "127.0.0.1 roots.com" | sudo tee -a /etc/hosts
 sudo tar -xvzf www/roots.tar.gz --overwrite -C /var/www/html/roots
+sudo mkdir -p /var/www/html/time
+sudo cp -f sites/time.conf /etc/httpd/conf.d/
+echo "127.0.0.1 time.org" | sudo tee -a /etc/hosts
+sudo tar -xvzf www/time.tar.gz --overwrite -C /var/www/html/time
 sudo restorecon -Rv /var/www/html /etc/tinyproxy
 sudo systemctl reload httpd
 sudo systemctl restart tinyproxy
